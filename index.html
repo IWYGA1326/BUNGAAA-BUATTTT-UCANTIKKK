@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>forrrr u lupppp</title>
+    <style>
+        body {
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            font-family: 'Arial', sans-serif;
+            color: white;
+            position: relative;
+        }
+
+        /* FOTO PINGGIR KIRI */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 35%; height: 100%;
+            background-image: url('WhatsApp Image 2026-04-25 at 12.54.30.jpeg'); 
+            background-size: cover; background-position: center;
+            opacity: 0.2; filter: blur(4px); z-index: -1;
+        }
+
+        /* FOTO PINGGIR KANAN */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; right: 0; width: 35%; height: 100%;
+            background-image: url('WhatsApp Image 2026-04-25 at 12.54.30.jpeg'); 
+            background-size: cover; background-position: center;
+            opacity: 0.2; filter: blur(4px); z-index: -1;
+        }
+
+        .canvas {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* BUTTON */
+        #btnMulai {
+            padding: 12px 25px;
+            background: transparent;
+            border: 2px solid #ff748c;
+            color: #ff748c;
+            cursor: pointer;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #btnMulai:hover { background: #ff748c; color: white; box-shadow: 0 0 20px #ff748c; }
+
+        /* BUNGA */
+        .flower {
+            position: relative;
+            width: 2px;
+            height: 120px;
+            background: linear-gradient(to top, #1a4d2e, #4f6f52);
+            display: none;
+            margin: 40px 0;
+        }
+
+        .petal {
+            position: absolute;
+            bottom: 110px;
+            left: 50%;
+            width: 45px;
+            height: 75px;
+            background: #ff748c;
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            transform-origin: bottom center;
+            opacity: 0;
+        }
+
+        .center {
+            position: absolute;
+            bottom: 115px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px; height: 15px;
+            background: #ffd700;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 15px #ffd700;
+        }
+
+        @keyframes bloom {
+            0% { transform: translateX(-50%) scale(0) rotate(0deg); opacity: 0; }
+            100% { opacity: 0.85; }
+        }
+
+        /* SURAT AREA */
+        #suratWrapper {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .amplop {
+            font-size: 50px;
+            transition: 0.5s;
+        }
+
+        .isi-surat {
+            max-width: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            transition: all 1s ease;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border: 1px solid transparent;
+        }
+
+        .isi-surat.buka {
+            padding: 15px;
+            height: auto;
+            border: 1px solid #ff748c;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="canvas">
+        <h1 id="pesan" style="opacity: 0; transition: 2s; text-align: center;">haiiiiiiii cantikkkkkkkk!</h1>
+        
+        <button id="btnMulai">klikkkk donggg syangggggg ✨</button>
+
+        <div id="bungaContainer" class="flower">
+            <div class="center"></div>
+            <div class="petal" style="transform: translateX(-50%) rotate(0deg);"></div>
+            <div class="petal" style="transform: translateX(-50%) rotate(40deg);"></div>
+            <div class="petal" style="transform: translateX(-50%) rotate(-40deg);"></div>
+            <div class="petal" style="transform: translateX(-50%) rotate(80deg);"></div>
+            <div class="petal" style="transform: translateX(-50%) rotate(-80deg);"></div>
+        </div>
+
+        <div id="suratWrapper">
+            <div class="amplop" id="iconSurat">✉️</div>
+            <div class="isi-surat" id="isiSurat">
+                <strong>Pesan buat kamu:</strong><br><br>
+                Maaaaciwww yaaaww udahhh selalu adaaa buattt akuuuu. Kamuuu ituuu sangattttttt berharga bangeeeet" buat akuuuuww, kamuuuu lebih baikkkkk dari ceweee manapun di dunia ini apalagiiii si ola" ituuu yawwwwwww.youu areee perfecttt in my lifeee <br><br>
+                <i>ilupppyuuuuu ❤️</i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('btnMulai');
+        const bunga = document.getElementById('bungaContainer');
+        const pesan = document.getElementById('pesan');
+        const suratWrapper = document.getElementById('suratWrapper');
+        const isiSurat = document.getElementById('isiSurat');
+        const iconSurat = document.getElementById('iconSurat');
+        const petals = document.querySelectorAll('.petal');
+
+        btn.addEventListener('click', () => {
+            btn.style.display = 'none';
+            pesan.style.opacity = '1';
+            pesan.innerHTML = "forrrrr youuuuuuu cantikkkkk! ✨";
+            bunga.style.display = 'block';
+
+            petals.forEach((p, index) => {
+                setTimeout(() => {
+                    p.style.animation = "bloom 2s ease-out forwards";
+                }, index * 200);
+            });
+
+            // Munculkan amplop surat
+            setTimeout(() => {
+                suratWrapper.style.display = 'block';
+            }, 2500);
+        });
+
+        // Logika Klik Surat
+        suratWrapper.addEventListener('click', () => {
+            isiSurat.classList.toggle('buka');
+            iconSurat.innerHTML = isiSurat.classList.contains('buka') ? "📂" : "✉️";
+        });
+    </script>
+</body>
+</html>
